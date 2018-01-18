@@ -10,12 +10,12 @@ Welcome to the osx-scripts wiki!
 
 2. Login into [Mass OpenShift](https://openshift.massopen.cloud/) cluster through oc
 `oc login https://openshift.massopen.cloud -u <your-username>`
+`$ oc login https://openshift.massopen.cloud/ -u singh.p@husky.neu.edu`
+`Authentication required for https://openshift.massopen.cloud:443 (openshift)`
+`Username: <your-username>`
+`Password: `
+`Login successful.`
 
-`$ oc login https://openshift.massopen.cloud/ -u singh.p@husky.neu.edu
-Authentication required for https://openshift.massopen.cloud:443 (openshift)
-Username: <your-username>
-Password: 
-Login successful.`
 
 `You don't have any projects. You can try to create a new project, by running`
 
