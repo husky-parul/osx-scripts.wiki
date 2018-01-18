@@ -31,6 +31,7 @@ Welcome to the osx-scripts wiki!
 
 4. install all the Oshinko resources into your project. This creates the latest versions of the Oshinko S2I (source-to-image) templates and the Oshinko Web UI application, as well as a ServiceAccount and RoleBinding needed for creation and management of Apache Spark clusters.
 
+
 `oc create -f https://radanalytics.io/resources.yaml`
 
 `serviceaccount "oshinko" created`
