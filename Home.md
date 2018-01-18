@@ -72,6 +72,7 @@ Welcome to the osx-scripts wiki!
 
 7. Spinning clusters <screen shots to be added>
 
-
-
+useful links:  https://radanalytics.io/get-started
+https://elmiko.github.io/2016/11/16/spark-on-openshift-with-oshinko.html
+https://docs.openshift.com/container-platform/3.3/admin_solutions/user_role_mgmt.html#view-roles-users-cluster
 
