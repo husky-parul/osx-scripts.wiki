@@ -68,7 +68,7 @@ Welcome to the osx-scripts wiki!
 
         `* OSHINKO_REFRESH_INTERVAL=5`
 
-6. At this point you can go to your OpenShift Console , at hhttps://openshift.massopen.cloud/console/ explore the Oshinko Web UI.
+6. At this point you can go to your OpenShift Console , at https://openshift.massopen.cloud/console/ explore the Oshinko Web UI.
 
 7. Spinning clusters <screen shots to be added>
 
