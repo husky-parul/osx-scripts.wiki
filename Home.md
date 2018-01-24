@@ -111,52 +111,62 @@ These instructions will help you to create a SparkPi microservice using the Pyth
 ### 1. Create the application source file
 This application is relatively compact and will only need a single source file for the implementation we have chosen. By default, the Python language source-to-image builder will look for a file named app.py in the root of your repository as the entry point for the application. This can be modified by passing a parameter to the build command, but for now let’s keep things simple and create this file.
 
-Into your new source file, you should place these contents:
+Fork this project https://github.com/husky-parul/sparkpi.git
 
-`import os`
+### 2. Add dependencies
+There is one additional file that we will need to make our application work. If you are familiar with Python dependency management then you may have seen requirements.txt files before. This file is used by the source-to-image builder to install any extra dependencies we may need. Since we are using Flask for our HTTP framework, and it is not part of Python’s default packages, we will need to install it through this file.
 
-`from flask import Flask`
-`from flask import request`
-`from pyspark.sql import SparkSession`
+Create a file named requirements.txt in the root of your project and add the following contents. This line will ensure that the proper version of Flask is installed into our application image. (It's already present in the git repo you forked.)
 
+### 3. Commit your code
+The last step before we can build and run our application is to check in the files and push them to your repository. If you have followed the setup instructions and cloned your repository from an upstream of your creation, this should be as simple as running the following commands:
 
-`app = Flask(__name__)`
+`git add .`
+`git commit -m "add initial files"`
+`git push`
 
+Make sure to note the location of your remote repository as you will need it in the next step.
 
-`def produce_pi(scale):`
-    `spark = SparkSession.builder.appName("PythonPi").getOrCreate()`
-    `n = 100000 * scale`
+4. Build and run the application
 
-    `def f(_):`
-        `from random import random`
-        `x = random()`
-        `y = random()`
-        `return 1 if x ** 2 + y ** 2 <= 1 else 0`
+Now that all your files have been created, checked in and pushed to your online repository you are ready to command OpenShift to build and run your application. The following command will start the process, you can see that we are telling OpenShift to use the oshinko-pyspark-build-dc template for our application. This template contains the necessary components to invoke the Oshinko source-to-image builder. We also give our application a name and tell the builder where to find our source code. Issue the following command, making sure to enter your repository location for the **GIT_URI parameter**:
 
-    `count = spark.sparkContext.parallelize(`
-        `xrange(1, n + 1), scale).map(f).reduce(lambda x, y: x + y)`
-    `spark.stop()`
-    `pi = 4.0 * count / n`
-    `return pi`
+`oc new-app --template oshinko-pyspark-build-dc  \
+    -p APPLICATION_NAME=sparkpi \
+    -p GIT_URI=${YOUR_REPOSITORY_URI_HERE}`
 
+Running this command should look something like this:
 
-`@app.route("/")`
-`def index():`
-    `return "Python Flask SparkPi server running. Add the 'sparkpi' route to this URL to invoke the app."`
+`$ oc new-app --template oshinko-pyspark-build-dc  \
+>     -p APPLICATION_NAME=sparkpi \
+>     -p GIT_URI=https://github.com/radanalyticsio/tutorial-sparkpi-python-flask.git
+--> Deploying template "pi/oshinko-pyspark-build-dc" to project pi
 
-
-`@app.route("/sparkpi")`
-`def sparkpi():`
-    `scale = int(request.args.get('scale', 2))`
-    `pi = produce_pi(scale)`
-    `response = "Pi is roughly {}".format(pi)`
-
-    `return response`
+     PySpark
+     ---------
+     Create a buildconfig, imagestream and deploymentconfig using source-to-image and pyspark source hosted in git
 
 
-`if __name__ == "__main__":`
-    `port = int(os.environ.get("PORT", 8080))`
-    `app.run(host='0.0.0.0', port=port)`
+     * With parameters:
+        * Application Name=sparkpi
+        * Git Repository URL=https://github.com/radanalyticsio/tutorial-sparkpi-python-flask.git
+        * Application Arguments=
+        * spark-submit Options=
+        * Git Reference=
+        * OSHINKO_CLUSTER_NAME=
+        * OSHINKO_NAMED_CONFIG=
+        * OSHINKO_SPARK_DRIVER_CONFIG=
+        * OSHINKO_DEL_CLUSTER=true
+        * APP_FILE=
+
+--> Creating resources ...
+    imagestream "sparkpi" created
+    buildconfig "sparkpi" created
+    deploymentconfig "sparkpi" created
+    service "sparkpi" created
+--> Success
+    Build scheduled, use 'oc logs -f bc/sparkpi' to track its progress.
+    Run 'oc status' to view your app.`
 
 
 
