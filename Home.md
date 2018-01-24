@@ -131,12 +131,9 @@ Make sure to note the location of your remote repository as you will need it in 
 
 Now that all your files have been created, checked in and pushed to your online repository you are ready to command OpenShift to build and run your application. The following command will start the process, you can see that we are telling OpenShift to use the oshinko-pyspark-build-dc template for our application. This template contains the necessary components to invoke the Oshinko source-to-image builder. We also give our application a name and tell the builder where to find our source code. Issue the following command, making sure to enter your repository location for the **GIT_URI parameter**:
 
-`oc new-app --template oshinko-pyspark-build-dc -p APPLICATION_NAME=sparkpi -p GIT_URI=${YOUR_REPOSITORY_URI_HERE}`
 
-Running this command should look something like this:
-
-`$ oc new-app --template oshinko-pyspark-build-dc -p APPLICATION_NAME=sparkpi -p GIT_URI=YOUR_REPOSITORY_URI_HERE
-
+`$ oc new-app --template oshinko-pyspark-build-dc -p APPLICATION_NAME=sparkpi -p GIT_URI=YOUR_REPOSITORY_URI_HERE `
+`
 
      --> Deploying template "pi/oshinko-pyspark-build-dc" to project pi
 
