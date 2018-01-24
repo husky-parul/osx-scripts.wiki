@@ -160,16 +160,16 @@ Running this command should look something like this:
 
        `imagestream "sparkpi" created
 
-       `buildconfig "sparkpi" created
+        buildconfig "sparkpi" created
 
-       `deploymentconfig "sparkpi" created
+        deploymentconfig "sparkpi" created
 
-       `service "sparkpi" created
+        service "sparkpi" created
 
-`--> Success
+ --> Success
 
-        `Build scheduled, use 'oc logs -f bc/sparkpi' to track its progress.
-         Run 'oc status' to view your app.`
+        Build scheduled, use 'oc logs -f bc/sparkpi' to track its progress.
+        Run 'oc status' to view your app.`
 
 
 
