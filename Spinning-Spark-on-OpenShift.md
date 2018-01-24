@@ -127,7 +127,7 @@ If you see this output, it just means that you have caught the logs before the D
         Waiting for spark workers (1/1 alive) ...
         All spark workers alive
         spark-submit --master spark://cluster-qlcvtk:7077 /opt/app-root/src/app.py
-        * Running on http://0.0.0.0:8080/ (Press CTRL+C to quit)`
+        * Running on http://0.0.0.0:8080/ (Press CTRL+C to quit)
 
    
 
