@@ -1,7 +1,3 @@
-Welcome to the osx-scripts wiki!
-
-# Prerequisites:
-
 ### 1. Install` oc commands` by downloading the executables from [here](https://github.com/openshift/origin/releases)
 The OpenShift Enterprise CLI exposes commands for managing your applications, as well as lower level tools to interact with each component of your system
 
