@@ -115,9 +115,9 @@ If you see this output, it just means that you have caught the logs before the D
 
 `
 
-    Cloning "https://github.com/radanalyticsio/tutorial-sparkpi-python-flask.git" ...
-        Commit: c8dbb96247c51ea8f13a7dfcf38fc37221378bbe (convert range to xrange)
-        Author: Michael McCune <msm@redhat.com>
+    version 1
+        Didn't find cluster cluster-qlcvtk, creating ephemeral cluster
+        Using ephemeral cluster cluster-qlcvtk
         Date:   Thu Aug 24 10:48:19 2017 -0400
     Pulling image "radanalyticsio/radanalytics-pyspark" ...
        ---> Installing application source ...
