@@ -137,7 +137,7 @@ Running this command should look something like this:
 
 `$ oc new-app --template oshinko-pyspark-build-dc -p APPLICATION_NAME=sparkpi -p GIT_URI=YOUR_REPOSITORY_URI_HERE`
 
-` --> Deploying template "pi/oshinko-pyspark-build-dc" to project pi`
+` --> Deploying template "pi/oshinko-pyspark-build-dc" to project pi `
 
     `PySpark
      ---------
@@ -157,13 +157,13 @@ Running this command should look something like this:
         * APP_FILE=`
 
 `--> Creating resources ...
-    imagestream "sparkpi" created
-    buildconfig "sparkpi" created
-    deploymentconfig "sparkpi" created
-    service "sparkpi" created`
+       `imagestream "sparkpi" created
+        buildconfig "sparkpi" created
+        deploymentconfig "sparkpi" created
+        service "sparkpi" created `
 `--> Success
-    Build scheduled, use 'oc logs -f bc/sparkpi' to track its progress.
-    Run 'oc status' to view your app.`
+        `Build scheduled, use 'oc logs -f bc/sparkpi' to track its progress.
+         Run 'oc status' to view your app.`
 
 
 
