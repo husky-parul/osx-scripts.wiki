@@ -135,9 +135,10 @@ Now that all your files have been created, checked in and pushed to your online 
 
 Running this command should look something like this:
 
-`$ oc new-app --template oshinko-pyspark-build-dc -p APPLICATION_NAME=sparkpi -p GIT_URI=YOUR_REPOSITORY_URI_HERE`
+`$ oc new-app --template oshinko-pyspark-build-dc -p APPLICATION_NAME=sparkpi -p GIT_URI=YOUR_REPOSITORY_URI_HERE
 
-` --> Deploying template "pi/oshinko-pyspark-build-dc" to project pi
+
+     --> Deploying template "pi/oshinko-pyspark-build-dc" to project pi
 
      PySpark
      ---------
