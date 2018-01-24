@@ -1,11 +1,13 @@
 Welcome to the osx-scripts wiki!
 
-## Prerequisites:
+# Prerequisites:
 
-1. Install` oc commands` by downloading the executables from [here](https://github.com/openshift/origin/releases)
-2. Must have credentials for OpenShift. (Kaizen credentials also work for [Mass OpenShift](https://openshift.massopen.cloud/))
+### 1. Install` oc commands` by downloading the executables from [here](https://github.com/openshift/origin/releases)
+The OpenShift Enterprise CLI exposes commands for managing your applications, as well as lower level tools to interact with each component of your system
 
-## Steps to spin Spark clusters.
+### 2. Must have credentials for OpenShift. (Kaizen credentials also work for [Mass OpenShift](https://openshift.massopen.cloud/))
+
+# Steps to spin Spark clusters.
 1. Open your terminal.
 
 2. Login into [Mass OpenShift](https://openshift.massopen.cloud/) cluster through oc
