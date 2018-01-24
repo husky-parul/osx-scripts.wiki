@@ -104,10 +104,10 @@ The output from this call may be quite long depending on the steps required to b
 
 `$ oc logs -f dc/sparkpi`
 
-`
-  --> Scaling sparkpi-1 to 1
-  --> Waiting up to 10m0s for pods in rc sparkpi-1 to become ready
-  --> Success`
+
+    --> Scaling sparkpi-1 to 1
+    --> Waiting up to 10m0s for pods in rc sparkpi-1 to become ready
+    --> Success
 
 If you see this output, it just means that you have caught the logs before the DeploymentConfig has generated anything from your application. Run the command again and you should start to see the output from the application, which should be similar to this:
 
