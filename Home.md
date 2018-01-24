@@ -7,10 +7,19 @@ The OpenShift Enterprise CLI exposes commands for managing your applications, as
 
 ### 2. Must have credentials for OpenShift. (Kaizen credentials also work for [Mass OpenShift](https://openshift.massopen.cloud/))
 
-# Steps to spin Spark clusters.
-1. Open your terminal.
+### 3. What is Oshinko?
+The Oshinko project covers several individual applications which all focus on the goal of deploying and managing Apache Spark clusters on Red Hat OpenShift and OpenShift Origin.
 
-2. Login into [Mass OpenShift](https://openshift.massopen.cloud/) cluster through oc
+With the Oshinko family of applications you can create, scale, and destroy Apache Spark clusters. These clusters can then be used by your applications within an OpenShift project by providing a simple connection URL to the cluster. There are multiple paths to achieving this: browser based graphical interface, command line tool, and a RESTful server.
+
+To begin your exploration, it is recommend starting with the oshinko-webui application. However this is completely optional. You can manage Spark instances directly from OpenShift Console. The oshinko-webui is a self-contained deployment of the Oshinko technologies. An OpenShift user can deploy the oshinko-webui container into their project and then access the server with a web browser. Through the browser interface you will be able to manage Apache Spark clusters within your project.
+
+Another important part of Oshinko to highlight is the oshinko-s2i repository and associated images which implement the source-to-image workflow for Apache Spark based applications. These images enable you to create full applications that can be built, deployed and upgraded directly from a source repository.
+
+# Steps to spin Spark clusters.
+### 1. Open your terminal.
+
+### 2. Login into [Mass OpenShift](https://openshift.massopen.cloud/) cluster through oc
 `oc login https://openshift.massopen.cloud -u <your-username>`
 
 `$ oc login https://openshift.massopen.cloud/ -u singh.p@husky.neu.edu`
@@ -28,10 +37,10 @@ The OpenShift Enterprise CLI exposes commands for managing your applications, as
 
     `oc new-project <projectname>`
 
-3. Create a new project
+### 3. Create a new project
 `oc new-project <project-name>`
 
-4. install all the Oshinko resources into your project. This creates the latest versions of the Oshinko S2I (source-to-image) templates and the Oshinko Web UI application, as well as a ServiceAccount and RoleBinding needed for creation and management of Apache Spark clusters.
+### 4. install all the Oshinko resources into your project. This creates the latest versions of the Oshinko S2I (source-to-image) templates and the Oshinko Web UI application, as well as a ServiceAccount and RoleBinding needed for creation and management of Apache Spark clusters.
 
 
 `oc create -f https://radanalytics.io/resources.yaml`
@@ -51,7 +60,8 @@ The OpenShift Enterprise CLI exposes commands for managing your applications, as
 `template "oshinko-webui" created`
 
 
-5. Start the Oshinko Web UI application by running `oc new-app --template=oshinko-webui` on the terminal
+### 5. Start the Oshinko Web UI application by running `oc new-app --template=oshinko-webui` on the terminal.
+This is optional. We can definitely do without oshinko webui and rest api as we can manage Spark instance directly from OpenShift console. (I recommend to skip this step)
 
 `$ oc new-app --template=oshinko-webui`
 
@@ -70,9 +80,9 @@ The OpenShift Enterprise CLI exposes commands for managing your applications, as
 
         `* OSHINKO_REFRESH_INTERVAL=5`
 
-6. At this point you can go to your OpenShift Console , at https://openshift.massopen.cloud/console/ explore the Oshinko Web UI.
+### 6. At this point you can go to your OpenShift Console , at https://openshift.massopen.cloud/console/ explore the Oshinko Web UI (again optional).
 
-7. Spinning clusters <screen shots to be added>
+### 7. Spinning clusters.
 
 useful links:  https://radanalytics.io/get-started
 https://elmiko.github.io/2016/11/16/spark-on-openshift-with-oshinko.html
