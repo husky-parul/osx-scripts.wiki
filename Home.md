@@ -165,8 +165,8 @@ Running this command should look something like this:
         deploymentconfig "sparkpi" created
 
         service "sparkpi" created
-
- --> Success
+        
+        --> Success
 
         Build scheduled, use 'oc logs -f bc/sparkpi' to track its progress.
         Run 'oc status' to view your app.`
