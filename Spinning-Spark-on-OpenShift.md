@@ -114,6 +114,20 @@ If you see this output, it just means that you have caught the logs before the D
 `$ oc logs -f dc/sparkpi`
 
 `
+
+    Cloning "https://github.com/radanalyticsio/tutorial-sparkpi-python-flask.git" ...
+        Commit: c8dbb96247c51ea8f13a7dfcf38fc37221378bbe (convert range to xrange)
+        Author: Michael McCune <msm@redhat.com>
+        Date:   Thu Aug 24 10:48:19 2017 -0400
+    Pulling image "radanalyticsio/radanalytics-pyspark" ...
+       ---> Installing application source ...
+        ---> Installing dependencies ...
+    You are using pip version 7.1.0, however version 9.0.1 is available.
+    You should consider upgrading via the 'pip install --upgrade pip' command.
+    Collecting Flask==0.12.1 (from -r requirements.txt (line 1))
+    ...`
+
+`
    version 1
    Didn't find cluster cluster-qlcvtk, creating ephemeral cluster
    Using ephemeral cluster cluster-qlcvtk
