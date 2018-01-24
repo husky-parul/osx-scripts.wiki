@@ -84,7 +84,81 @@ This is optional. We can definitely do without oshinko webui and rest api as we 
 
 ### 6. At this point you can go to your OpenShift Console , at https://openshift.massopen.cloud/console/ explore the Oshinko Web UI (again optional).
 
-### 7. Spinning clusters.
+
+
+# Spinning clusters.
+
+Before starting this step, there are a few prerequisites which are necessary to ensure you have the proper tools and resources to complete the work.
+
+Access to an OpenShift cluster (which is https://openshift.massopen.cloud)
+
+A terminal with the oc command available
+
+A new project in OpenShift to store your work. (You created this in step 3 above).  
+
+The Oshinko templates available in your project. (Step 4)
+
+An editor to work on your source files
+
+An online space for a Git repository to store your code, such as GitHub or BitBucket
+
+With these in place you are ready to begin creating your microservice.
+
+# Building SparkPi in Python with Flask
+
+These instructions will help you to create a SparkPi microservice using the Python language and the Flask framework.
+
+### 1. Create the application source file
+This application is relatively compact and will only need a single source file for the implementation we have chosen. By default, the Python language source-to-image builder will look for a file named app.py in the root of your repository as the entry point for the application. This can be modified by passing a parameter to the build command, but for now let’s keep things simple and create this file.
+
+Into your new source file, you should place these contents:
+
+`import os`
+
+`from flask import Flask`
+`from flask import request`
+`from pyspark.sql import SparkSession`
+
+
+`app = Flask(__name__)`
+
+
+`def produce_pi(scale):`
+    `spark = SparkSession.builder.appName("PythonPi").getOrCreate()`
+    `n = 100000 * scale`
+
+    `def f(_):`
+        `from random import random`
+        `x = random()`
+        `y = random()`
+        `return 1 if x ** 2 + y ** 2 <= 1 else 0`
+
+    `count = spark.sparkContext.parallelize(`
+        `xrange(1, n + 1), scale).map(f).reduce(lambda x, y: x + y)`
+    `spark.stop()`
+    `pi = 4.0 * count / n`
+    `return pi`
+
+
+`@app.route("/")`
+`def index():`
+    `return "Python Flask SparkPi server running. Add the 'sparkpi' route to this URL to invoke the app."`
+
+
+`@app.route("/sparkpi")`
+`def sparkpi():`
+    `scale = int(request.args.get('scale', 2))`
+    `pi = produce_pi(scale)`
+    `response = "Pi is roughly {}".format(pi)`
+
+    `return response`
+
+
+`if __name__ == "__main__":`
+    `port = int(os.environ.get("PORT", 8080))`
+    `app.run(host='0.0.0.0', port=port)`
+
+
 
 useful links:  https://radanalytics.io/get-started
 https://elmiko.github.io/2016/11/16/spark-on-openshift-with-oshinko.html
