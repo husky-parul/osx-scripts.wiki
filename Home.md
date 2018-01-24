@@ -40,7 +40,8 @@ Another important part of Oshinko to highlight is the oshinko-s2i repository and
 ### 3. Create a new project
 `oc new-project <project-name>`
 
-### 4. install all the Oshinko resources into your project. This creates the latest versions of the Oshinko S2I (source-to-image) templates and the Oshinko Web UI application, as well as a ServiceAccount and RoleBinding needed for creation and management of Apache Spark clusters.
+### 4. install all the Oshinko resources into your project.
+This creates the latest versions of the Oshinko S2I (source-to-image) templates and the Oshinko Web UI application, as well as a ServiceAccount and RoleBinding needed for creation and management of Apache Spark clusters.
 
 
 `oc create -f https://radanalytics.io/resources.yaml`
@@ -61,6 +62,7 @@ Another important part of Oshinko to highlight is the oshinko-s2i repository and
 
 
 ### 5. Start the Oshinko Web UI application by running `oc new-app --template=oshinko-webui` on the terminal.
+
 This is optional. We can definitely do without oshinko webui and rest api as we can manage Spark instance directly from OpenShift console. (I recommend to skip this step)
 
 `$ oc new-app --template=oshinko-webui`
