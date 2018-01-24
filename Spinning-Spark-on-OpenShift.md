@@ -113,7 +113,7 @@ If you see this output, it just means that you have caught the logs before the D
 
 `$ oc logs -f dc/sparkpi`
 
-`
+
 
     version 1
         Didn't find cluster cluster-qlcvtk, creating ephemeral cluster
