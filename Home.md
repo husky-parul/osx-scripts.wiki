@@ -156,12 +156,12 @@ Running this command should look something like this:
         * OSHINKO_DEL_CLUSTER=true
         * APP_FILE=`
 
-`--> Creating resources ...
+`--> Creating resources ...`
        `imagestream "sparkpi" created
         buildconfig "sparkpi" created
         deploymentconfig "sparkpi" created
         service "sparkpi" created `
-`--> Success
+`--> Success`
         `Build scheduled, use 'oc logs -f bc/sparkpi' to track its progress.
          Run 'oc status' to view your app.`
 
