@@ -135,12 +135,11 @@ Now that all your files have been created, checked in and pushed to your online 
 
 Running this command should look something like this:
 
-`$ oc new-app --template oshinko-pyspark-build-dc  \
->     -p APPLICATION_NAME=sparkpi \
->     -p GIT_URI=https://github.com/radanalyticsio/tutorial-sparkpi-python-flask.git`
-`--> Deploying template "pi/oshinko-pyspark-build-dc" to project pi
+`$ oc new-app --template oshinko-pyspark-build-dc -p APPLICATION_NAME=sparkpi -p GIT_URI=YOUR_REPOSITORY_URI_HERE`
 
-     PySpark
+` --> Deploying template "pi/oshinko-pyspark-build-dc" to project pi`
+
+    `PySpark
      ---------
      Create a buildconfig, imagestream and deploymentconfig using source-to-image and pyspark source hosted in git
 
