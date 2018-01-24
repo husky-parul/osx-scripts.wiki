@@ -154,9 +154,9 @@ Running this command should look something like this:
         * OSHINKO_NAMED_CONFIG=
         * OSHINKO_SPARK_DRIVER_CONFIG=
         * OSHINKO_DEL_CLUSTER=true
-        * APP_FILE=`
+        * APP_FILE=
 
-`--> Creating resources ...`
+       --> Creating resources ...
 
        `imagestream "sparkpi" created
 
