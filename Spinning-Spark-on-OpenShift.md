@@ -112,6 +112,7 @@ The output from this call may be quite long depending on the steps required to b
 If you see this output, it just means that you have caught the logs before the DeploymentConfig has generated anything from your application. Run the command again and you should start to see the output from the application, which should be similar to this:
 
 `$ oc logs -f dc/sparkpi`
+
 `
    version 1
    Didn't find cluster cluster-qlcvtk, creating ephemeral cluster
