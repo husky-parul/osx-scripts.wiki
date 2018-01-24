@@ -157,10 +157,11 @@ Running this command should look something like this:
         * APP_FILE=`
 
 `--> Creating resources ...`
-       `imagestream "sparkpi" created
-        buildconfig "sparkpi" created
-        deploymentconfig "sparkpi" created
-        service "sparkpi" created `
+       `imagestream "sparkpi" created`
+       `buildconfig "sparkpi" created`
+       `deploymentconfig "sparkpi" created`
+       `service "sparkpi" created`
+
 `--> Success`
         `Build scheduled, use 'oc logs -f bc/sparkpi' to track its progress.
          Run 'oc status' to view your app.`
