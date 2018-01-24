@@ -86,7 +86,7 @@ Now that all your files have been created, checked in and pushed to your online 
 A common task when building and running applications on OpenShift is to monitor the logs. You can even see a suggestion at the bottom of the oc new-app command output that suggests we run oc logs -f bc/sparkpi. Running this command will follow(-f) the BuildConfig(bc) for your application sparkpi. When you run that command you should see something that begins like this:
 
 ` $ oc logs -f bc/sparkpi`
-`
+
 
     Cloning "https://github.com/radanalyticsio/tutorial-sparkpi-python-flask.git" ...
         Commit: c8dbb96247c51ea8f13a7dfcf38fc37221378bbe (convert range to xrange)
@@ -98,7 +98,7 @@ A common task when building and running applications on OpenShift is to monitor 
     You are using pip version 7.1.0, however version 9.0.1 is available.
     You should consider upgrading via the 'pip install --upgrade pip' command.
     Collecting Flask==0.12.1 (from -r requirements.txt (line 1))
-    ...`
+    ...
 
 The output from this call may be quite long depending on the steps required to build the application, but at the end you should see the source-to-image builder pushing the newly created image into OpenShift. You may or may not see all the "Pushed" status lines due to output buffer logging, but at the end you should see "Push successful", like this:
 
