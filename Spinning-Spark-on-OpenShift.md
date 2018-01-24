@@ -1,5 +1,3 @@
-# Spinning clusters.
-
 Before starting this step, there are a few prerequisites which are necessary to ensure you have the proper tools and resources to complete the work.
 
 Access to an OpenShift cluster (which is https://openshift.massopen.cloud)
