@@ -169,6 +169,24 @@ Now that all your files have been created, checked in and pushed to your online 
         Build scheduled, use 'oc logs -f bc/sparkpi' to track its progress.
         Run 'oc status' to view your app.`
 
+5. Your application is now being built on OpenShift!
+
+A common task when building and running applications on OpenShift is to monitor the logs. You can even see a suggestion at the bottom of the oc new-app command output that suggests we run oc logs -f bc/sparkpi. Running this command will follow(-f) the BuildConfig(bc) for your application sparkpi. When you run that command you should see something that begins like this:
+
+` $ oc logs -f bc/sparkpi
+
+    Cloning "https://github.com/radanalyticsio/tutorial-sparkpi-python-flask.git" ...
+        Commit: c8dbb96247c51ea8f13a7dfcf38fc37221378bbe (convert range to xrange)
+        Author: Michael McCune <msm@redhat.com>
+        Date:   Thu Aug 24 10:48:19 2017 -0400
+    Pulling image "radanalyticsio/radanalytics-pyspark" ...
+       ---> Installing application source ...
+        ---> Installing dependencies ...
+    You are using pip version 7.1.0, however version 9.0.1 is available.
+    You should consider upgrading via the 'pip install --upgrade pip' command.
+    Collecting Flask==0.12.1 (from -r requirements.txt (line 1))
+    ...`
+
 
 
 useful links:  https://radanalytics.io/get-started
