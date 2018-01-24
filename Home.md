@@ -157,9 +157,13 @@ Running this command should look something like this:
         * APP_FILE=`
 
 `--> Creating resources ...`
+
        `imagestream "sparkpi" created`
+
        `buildconfig "sparkpi" created`
+
        `deploymentconfig "sparkpi" created`
+
        `service "sparkpi" created`
 
 `--> Success`
