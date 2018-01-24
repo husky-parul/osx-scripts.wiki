@@ -85,7 +85,9 @@ This is optional. We can definitely do without oshinko webui and rest api as we 
 ### 6. At this point you can go to your OpenShift Console , at https://openshift.massopen.cloud/console/ explore the Oshinko Web UI (again optional).
 
 
-useful links:  https://radanalytics.io/get-started
-https://elmiko.github.io/2016/11/16/spark-on-openshift-with-oshinko.html
-https://docs.openshift.com/container-platform/3.3/admin_solutions/user_role_mgmt.html#view-roles-users-cluster
+useful links:  
+* https://radanalytics.io/get-started
+* https://elmiko.github.io/2016/11/16/spark-on-openshift-with-oshinko.html
+* https://docs.openshift.com/container-platform/3.3/admin_solutions/user_role_mgmt.html#view-roles-users-cluster
+
 
