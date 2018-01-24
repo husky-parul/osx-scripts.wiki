@@ -33,9 +33,9 @@ Create a file named requirements.txt in the root of your project and add the fol
 ### 3. Commit your code
 The last step before we can build and run our application is to check in the files and push them to your repository. If you have followed the setup instructions and cloned your repository from an upstream of your creation, this should be as simple as running the following commands:
 
-`git add .`
-`git commit -m "add initial files"`
-`git push`
+    git add .
+    git commit -m "add initial files"
+    git push
 
 Make sure to note the location of your remote repository as you will need it in the next step.
 
@@ -45,7 +45,7 @@ Now that all your files have been created, checked in and pushed to your online 
 
 
 `$ oc new-app --template oshinko-pyspark-build-dc -p APPLICATION_NAME=sparkpi -p GIT_URI=YOUR_REPOSITORY_URI_HERE `
-`
+
 
      --> Deploying template "pi/oshinko-pyspark-build-dc" to project pi
 
@@ -68,7 +68,7 @@ Now that all your files have been created, checked in and pushed to your online 
 
        --> Creating resources ...
 
-       `imagestream "sparkpi" created
+        imagestream "sparkpi" created
 
         buildconfig "sparkpi" created
 
@@ -79,7 +79,7 @@ Now that all your files have been created, checked in and pushed to your online 
         --> Success
 
         Build scheduled, use 'oc logs -f bc/sparkpi' to track its progress.
-        Run 'oc status' to view your app.`
+        Run 'oc status' to view your app.
 
 ### 5. Your application is now being built on OpenShift!
 
