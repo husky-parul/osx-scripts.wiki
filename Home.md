@@ -137,9 +137,9 @@ Running this command should look something like this:
 
 `$ oc new-app --template oshinko-pyspark-build-dc -p APPLICATION_NAME=sparkpi -p GIT_URI=YOUR_REPOSITORY_URI_HERE`
 
-` --> Deploying template "pi/oshinko-pyspark-build-dc" to project pi `
+` --> Deploying template "pi/oshinko-pyspark-build-dc" to project pi
 
-    `PySpark
+     PySpark
      ---------
      Create a buildconfig, imagestream and deploymentconfig using source-to-image and pyspark source hosted in git
 
